@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.har
+*.cookie
+*.cookies
+*.token
+account.json
+account.local.json
+browser-profile/

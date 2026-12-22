@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose a data source",
+        "description": "Datapass uses the current mobile connection. The account bridge requires your own schema-v1 JSON endpoint; it does not log in to Telekom.",
+        "data": {
+          "source": "Data source"
+        }
+      },
+      "datapass": {
+        "title": "Datapass mobile allowance",
+        "description": "Home Assistant must be able to access the SIM's usage page directly. No Telekom password is required.",
+        "data": {
+          "label": "Name",
+          "interval": "Update interval (minutes)"
+        }
+      },
+      "bridge": {
+        "title": "Account JSON bridge",
+        "description": "Use your own trusted snapshot endpoint; optional bearer token requires HTTPS. Do not enter a Telekom password.",
+        "data": {
+          "label": "Name",
+          "interval": "Update interval (minutes)",
+          "endpoint": "JSON endpoint",
+          "token": "Optional bridge bearer token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Data source unavailable. Check access from the correct SIM or bridge endpoint.",
+      "invalid_data": "The endpoint did not return valid schema-v1 account data.",
+      "invalid_label": "Please enter a name of 1–100 characters.",
+      "invalid_endpoint": "Enter a valid HTTP(S) URL without credentials, query or fragment; TLS required with token."
+    },
+    "abort": {
+      "already_configured": "This data source is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "kind": {
+        "name": "Contract type"
+      },
+      "tariff": {
+        "name": "Tariff"
+      },
+      "monthly_price_eur": {
+        "name": "Monthly price"
+      },
+      "contract_end": {
+        "name": "Contract end"
+      },
+      "cancellation_deadline": {
+        "name": "Cancellation deadline"
+      },
+      "invoice_amount_eur": {
+        "name": "Latest invoice amount"
+      },
+      "invoice_date": {
+        "name": "Latest invoice date"
+      },
+      "invoice_status": {
+        "name": "Invoice status"
+      },
+      "outstanding_eur": {
+        "name": "Outstanding balance"
+      },
+      "total_gb": {
+        "name": "Total data allowance"
+      },
+      "remaining_gb": {
+        "name": "Remaining data allowance"
+      },
+      "used_gb": {
+        "name": "Used data allowance"
+      },
+      "remaining_percent": {
+        "name": "Remaining data percentage"
+      },
+      "remaining_seconds": {
+        "name": "Remaining validity"
+      },
+      "available_gifts": {
+        "name": "Available data gifts"
+      },
+      "available_gift_gb": {
+        "name": "Available gift volume"
+      },
+      "last_refresh": {
+        "name": "Last successful refresh"
+      }
+    }
+  }
+}

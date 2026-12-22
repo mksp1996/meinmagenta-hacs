@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Datenquelle auswählen",
+        "description": "Datapass nutzt die aktuelle Mobilfunkverbindung. Für das Kundenkonto benötigst du eine eigene JSON-Datenquelle im Schema v1; kein automatischer Telekom-Login.",
+        "data": {
+          "source": "Datenquelle"
+        }
+      },
+      "datapass": {
+        "title": "Datapass Mobilfunk",
+        "description": "Home Assistant muss die Verbrauchsseite der SIM direkt erreichen können. Kein Telekom-Passwort erforderlich.",
+        "data": {
+          "label": "Name",
+          "interval": "Aktualisierungsintervall (Minuten)"
+        }
+      },
+      "bridge": {
+        "title": "Kundenkonto JSON-Bridge",
+        "description": "Verwende einen eigenen vertrauenswürdigen Snapshot-Endpunkt. Ein optionaler Bearer-Token erfordert HTTPS. Kein Telekom-Passwort eingeben.",
+        "data": {
+          "label": "Name",
+          "interval": "Aktualisierungsintervall (Minuten)",
+          "endpoint": "JSON-Endpunkt",
+          "token": "Optionaler Bridge-Bearer-Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Datenquelle nicht erreichbar. SIM-Zugang oder Bridge-Endpunkt prüfen.",
+      "invalid_data": "Die Datenquelle liefert keine gültigen Kontodaten im Schema v1.",
+      "invalid_label": "Bitte einen Namen mit 1–100 Zeichen eingeben.",
+      "invalid_endpoint": "Gültige HTTP(S)-URL ohne Zugangsdaten, Query oder Fragment eingeben; mit Token ist HTTPS erforderlich."
+    },
+    "abort": {
+      "already_configured": "Diese Datenquelle wurde bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "kind": {
+        "name": "Vertragsart"
+      },
+      "tariff": {
+        "name": "Tarif"
+      },
+      "monthly_price_eur": {
+        "name": "Monatlicher Preis"
+      },
+      "contract_end": {
+        "name": "Vertragsende"
+      },
+      "cancellation_deadline": {
+        "name": "Kündigungsfrist"
+      },
+      "invoice_amount_eur": {
+        "name": "Letzter Rechnungsbetrag"
+      },
+      "invoice_date": {
+        "name": "Letztes Rechnungsdatum"
+      },
+      "invoice_status": {
+        "name": "Rechnungsstatus"
+      },
+      "outstanding_eur": {
+        "name": "Offener Betrag"
+      },
+      "total_gb": {
+        "name": "Gesamtes Datenvolumen"
+      },
+      "remaining_gb": {
+        "name": "Verbleibendes Datenvolumen"
+      },
+      "used_gb": {
+        "name": "Verbrauchtes Datenvolumen"
+      },
+      "remaining_percent": {
+        "name": "Verbleibendes Datenvolumen Prozent"
+      },
+      "remaining_seconds": {
+        "name": "Verbleibende Gültigkeit"
+      },
+      "available_gifts": {
+        "name": "Verfügbare Datengeschenke"
+      },
+      "available_gift_gb": {
+        "name": "Verfügbares Geschenkvolumen"
+      },
+      "last_refresh": {
+        "name": "Letzte erfolgreiche Aktualisierung"
+      }
+    }
+  }
+}

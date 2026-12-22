@@ -1,0 +1,12 @@
+"""Integration constants."""
+DOMAIN = "meinmagenta"
+CONF_SOURCE = "source"
+CONF_LABEL = "label"
+CONF_ENDPOINT = "endpoint"
+CONF_TOKEN = "token"
+CONF_INTERVAL = "interval"
+SOURCE_DATAPASS = "datapass"
+SOURCE_BRIDGE = "bridge"
+DEFAULT_INTERVAL = 15
+DATAPASS_URL = "https://pass.telekom.de/home"
+LEGACY_URL = "https://pass.telekom.de/api/service/generic/v1/status"

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_updated_at": "2026-12-22T10:00:00+01:00",
+  "contracts": [
+    {
+      "id": "mobile-example",
+      "label": "Mobilfunk (Beispiel)",
+      "kind": "mobile",
+      "tariff": "Beispieltarif Mobilfunk",
+      "monthly_price_eur": 29.95,
+      "contract_end": "2027-12-31",
+      "cancellation_deadline": "2027-11-30",
+      "invoice_amount_eur": 29.95,
+      "invoice_date": "2026-12-01",
+      "invoice_status": "paid",
+      "outstanding_eur": 0,
+      "total_gb": 50,
+      "remaining_gb": 32.5,
+      "remaining_seconds": 172800,
+      "available_gifts": 1,
+      "available_gift_gb": 5
+    },
+    {
+      "id": "fixed-example",
+      "label": "Festnetz (Beispiel)",
+      "kind": "fixed_line",
+      "tariff": "Beispieltarif Festnetz",
+      "monthly_price_eur": 39.95,
+      "invoice_amount_eur": 39.95,
+      "invoice_date": "2026-12-01",
+      "invoice_status": "paid",
+      "outstanding_eur": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "meinmagenta",
+  "name": "MeinMagenta (unofficial)",
+  "codeowners": ["@mksp1996"],
+  "config_flow": true,
+  "documentation": "https://github.com/mksp1996/meinmagenta-hacs",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mksp1996/meinmagenta-hacs/issues",
+  "integration_type": "service",
+  "requirements": [],
+  "version": "0.1.0"
+}
