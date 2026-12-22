@@ -31,7 +31,10 @@
       "cannot_connect": "Datenquelle nicht erreichbar. SIM-Zugang oder Bridge-Endpunkt prüfen.",
       "invalid_data": "Die Datenquelle liefert keine gültigen Kontodaten im Schema v1.",
       "invalid_label": "Bitte einen Namen mit 1–100 Zeichen eingeben.",
-      "invalid_endpoint": "Gültige HTTP(S)-URL ohne Zugangsdaten, Query oder Fragment eingeben; mit Token ist HTTPS erforderlich."
+      "invalid_endpoint": "Gültige HTTP(S)-URL ohne Zugangsdaten, Query oder Fragment eingeben; mit Token ist HTTPS erforderlich.",
+      "access_required": "Die Quelle verlangt eine Anmeldung. Der direkte Telekom-Kundenkonto-Login ist noch nicht verfügbar.",
+      "rate_limited": "Die Datenquelle begrenzt Abrufe. Bitte später erneut versuchen.",
+      "datapass_unavailable": "Datapass liefert kein auswertbares Datenvolumen. Home Assistant muss über die betreffende SIM verbunden sein. WLAN-SMS-Login wird noch nicht unterstützt."
     },
     "abort": {
       "already_configured": "Diese Datenquelle wurde bereits eingerichtet."

@@ -2,11 +2,11 @@
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mksp1996&repository=meinmagenta-hacs&category=integration)
 
-**Version 0.1.0 · experimentell · Nur Lesezugriff**
+**Version 0.1.1 · experimentell · Nur Lesezugriff**
 
 Inoffizielle Home-Assistant-Integration zur Darstellung von Telekom-Daten. Keine Verbindung zu Deutsche Telekom AG; keine offizielle MeinMagenta-App.
 
-> **Wichtig:** Das gesamte MeinMagenta-Kundenkonto lässt sich noch nicht automatisch anmelden oder auslesen. Für die Kundencenter-Funktionen ist derzeit eine eigene Datenquelle erforderlich. Die Telekom veröffentlicht hierfür keine von diesem Projekt verifizierte öffentliche Konto-API. Datapass basiert auf einer inoffiziellen HTML-Auslese und muss am realen Anschluss erprobt werden.
+> **Wichtig:** Der direkte Telekom-Kundencenter-Login ist nicht implementiert. Die Recherche hat zwar Hinweise auf interne Endpunkte ergeben, aber keine öffentlich dokumentierte oder verifizierte Anmelde- und Konto-API. Deshalb wird kein ungetesteter Login angeboten. Die eigene JSON-Bridge ist nur eine freiwillige, erweiterte Schnittstelle für Entwickler und keine reguläre Telekom-Anbindung. Datapass funktioniert nur unter den unten genannten Voraussetzungen und muss am realen Anschluss erprobt werden.
 
 ## Datenquellen
 
@@ -41,9 +41,9 @@ Mindestens Home Assistant 2026.3 (konservativer Mindeststand für lokale Brand-A
 - Unterstützt begrenzte Datenpakete; Unlimited-Tarife oder geänderte HTML-Strukturen können nicht ausgelesen werden.
 - Polling: standardmäßig alle 15 Minuten, einstellbar 5–1440 Minuten. Bei Fehlern werden vorhandene Sensoren als nicht verfügbar angezeigt.
 
-### B. Gesamtes Kundenkonto über eigene JSON-Bridge
+### B. Erweiterte Option: eigene JSON-Bridge (kein Telekom-Login)
 
-Die Bridge stellt eine HTTP(S)-GET-URL mit JSON im Schema v1 bereit. HA sendet keinen Telekom-Login. Ein optionales Bearer-Token für deine eigene Bridge ist nur über HTTPS zulässig. Keine URL mit eingebetteten Zugangsdaten, Query oder Fragment. HTTP ohne Token nur in einem vertrauenswürdigen LAN nutzen. Weiterleitungen werden aus Sicherheitsgründen nicht verfolgt.
+Die Bridge stellt eine HTTP(S)-GET-URL mit JSON im Schema v1 bereit. HA sendet keinen Telekom-Login. Ein optionales Bearer-Token für deine eigene Bridge ist nur über HTTPS zulässig. Keine URL mit eingebetteten Zugangsdaten, Query oder Fragment. HTTP ohne Token nur in einem vertrauenswürdigen LAN nutzen. Bei der Bridge werden Weiterleitungen aus Sicherheitsgründen nicht verfolgt. Datapass akzeptiert ausschließlich eine begrenzte Anzahl HTTPS-Weiterleitungen auf pass.telekom.de ohne Query, Zugangsdaten oder Fragment.
 
 Synthetische Testdaten: [examples/account.sample.json](examples/account.sample.json). **Diese Daten sind vollständig erfunden**, keine echten Verträge oder Rechnungen.
 
@@ -87,6 +87,9 @@ Nach der Einrichtung stehen die Sensoren unter den jeweiligen HA-Geräten zur Ve
 
 ## Nächste Schritte zur echten Kundencenter-Anbindung
 
+[Rechercheergebnisse und Grenzen der direkten Anbindung](docs/portal-research.md). Die direkte Anmeldung wird erst nach Verifizierung eines zulässigen Anmeldeverfahrens implementiert. Das Projekt fordert derzeit weder Telekom-Passwörter noch SMS-Codes noch Sitzungscookies an.
+
+
 Für automatische Vertrags-, Rechnungs- und Geschenkabfragen benötigt das Projekt einen an einem echten Kundenkonto getesteten, zulässigen Provider. Dazu werden anonymisierte Beispiele der Datenstruktur (Feldnamen, Datentypen, keine Tokens, Cookies, Kontonummern, Rufnummern oder PDF-Dokumente) und ein Test der Anmeldung am eigenen Gerät benötigt. Anschließend kann die Bridge durch einen echten Lesedaten-Provider ergänzt werden.
 
 ## Entwicklung / Tests
@@ -96,7 +99,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q custom_components
 ```
 
-Die Unit-Tests benutzen ausschließlich synthetische Daten. Es sind noch keine End-to-End-Tests mit einem echten Telekom-Anschluss oder einer produktiven Home-Assistant-Installation durchgeführt worden.
+Die Unit-Tests benutzen ausschließlich synthetische Daten. In v0.1.1 werden zusätzlich Weiterleitungen, Zugriffs-/Abrufsperren und die datensparsame Strukturanalyse getestet. Es sind noch keine End-to-End-Tests mit einem echten Telekom-Anschluss oder einer produktiven Home-Assistant-Installation durchgeführt worden.
 
 Technische Referenzen:
 - [Telekom: Datenvolumen ansehen](https://www.telekom.de/hilfe/vertrag-rechnung/vertrag/meine-daten/datenvolumen-ansehen)

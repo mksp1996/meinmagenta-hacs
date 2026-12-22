@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
-from .client import Client, ConnectionError, validate_endpoint
+from .client import AccessRequired, Client, ConnectionError, RateLimited, validate_endpoint
 from .const import (CONF_ENDPOINT, CONF_INTERVAL, CONF_LABEL, CONF_SOURCE, CONF_TOKEN,
                     DEFAULT_INTERVAL, DOMAIN, SOURCE_BRIDGE, SOURCE_DATAPASS)
 from .model import DataError
@@ -23,7 +23,7 @@ class MeinMagentaFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id="user", data_schema=vol.Schema({
             vol.Required(CONF_SOURCE, default=SOURCE_DATAPASS): vol.In({
                 SOURCE_DATAPASS: "Telekom Datapass (Mobilfunkverbindung)",
-                SOURCE_BRIDGE: "Kundenkonto (eigene JSON-Datenquelle)",
+                SOURCE_BRIDGE: "Erweiterte Option: eigene JSON-Bridge (kein Telekom-Login)",
             })
         }))
 
@@ -49,8 +49,12 @@ class MeinMagentaFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if not errors:
                 try:
                     await Client(async_get_clientsession(self.hass), source, label, endpoint, token).fetch()
+                except AccessRequired:
+                    errors["base"] = "access_required"
+                except RateLimited:
+                    errors["base"] = "rate_limited"
                 except ConnectionError:
-                    errors["base"] = "cannot_connect"
+                    errors["base"] = "datapass_unavailable" if source == SOURCE_DATAPASS else "cannot_connect"
                 except DataError:
                     errors["base"] = "invalid_data"
                 else:

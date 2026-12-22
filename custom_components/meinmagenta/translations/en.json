@@ -31,7 +31,10 @@
       "cannot_connect": "Data source unavailable. Check access from the correct SIM or bridge endpoint.",
       "invalid_data": "The endpoint did not return valid schema-v1 account data.",
       "invalid_label": "Please enter a name of 1–100 characters.",
-      "invalid_endpoint": "Enter a valid HTTP(S) URL without credentials, query or fragment; TLS required with token."
+      "invalid_endpoint": "Enter a valid HTTP(S) URL without credentials, query or fragment; TLS required with token.",
+      "access_required": "Authentication is required. Direct Telekom account sign-in is not implemented yet.",
+      "rate_limited": "The provider is rate limiting requests. Try again later.",
+      "datapass_unavailable": "Datapass returned no supported data allowance. Home Assistant must use the corresponding SIM; WLAN SMS login is not implemented."
     },
     "abort": {
       "already_configured": "This data source is already configured."

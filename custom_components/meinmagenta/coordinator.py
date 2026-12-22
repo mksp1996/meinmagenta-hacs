@@ -4,7 +4,7 @@ import logging
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .client import Client, ConnectionError
+from .client import AccessRequired, Client, ConnectionError, RateLimited
 from .const import DOMAIN
 from .model import Account, DataError
 
@@ -20,5 +20,9 @@ class MeinMagentaCoordinator(DataUpdateCoordinator[Account]):
     async def _async_update_data(self) -> Account:
         try:
             return await self.client.fetch()
+        except AccessRequired:
+            raise UpdateFailed('Data source requires authorization; check the official login/access') from None
+        except RateLimited:
+            raise UpdateFailed('Provider rate limited the request; next scheduled refresh only') from None
         except (ConnectionError, DataError):
             raise UpdateFailed("MeinMagenta source unavailable or invalid; check access and schema") from None

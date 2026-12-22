@@ -10,3 +10,5 @@ __pycache__/
 account.json
 account.local.json
 browser-profile/
+
+portal-schema.json
