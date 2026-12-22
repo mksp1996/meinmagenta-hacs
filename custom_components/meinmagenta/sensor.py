@@ -6,7 +6,8 @@ from homeassistant.const import PERCENTAGE, UnitOfInformation, UnitOfTime
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import CONF_SOURCE, DOMAIN, SOURCE_FIXEDLINE, FIXEDLINE_NUMERIC_FIELDS
+from .fixedline import FixedlineNumericSensor
 
 GIB = UnitOfInformation.GIBIBYTES
 _FIELDS = (
@@ -30,6 +31,10 @@ _FIELDS = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
+    if entry.data[CONF_SOURCE] == SOURCE_FIXEDLINE:
+        async_add_entities([FixedlineNumericSensor(entry, key, entry.data[key])
+                            for key in FIXEDLINE_NUMERIC_FIELDS if entry.data.get(key)])
+        return
     coordinator = entry.runtime_data
     known = set()
 

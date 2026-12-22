@@ -2,11 +2,34 @@
   "config": {
     "step": {
       "user": {
+        "title": "Anschluss auswählen",
+        "description": "Festnetz verwendet bereits vorhandene lokale Home-Assistant-Sensoren. Mobilfunk verwendet Datapass. Keine JSON-Bridge erforderlich.",
+        "data": {
+          "source": "Anschlussart"
+        }
+      },
+      "datapass": {
         "title": "Telekom Datapass direkt",
         "description": "Keine JSON-Bridge erforderlich. Home Assistant muss über die betreffende Telekom-SIM ins Internet gelangen. Nur Mobilfunk-Datenvolumen; Telekom-Kundenkonto, Rechnungen und SMS-WLAN-Login werden nicht unterstützt.",
         "data": {
           "label": "Name",
           "interval": "Aktualisierungsintervall (Minuten)"
+        }
+      },
+      "fixedline": {
+        "title": "Telekom Festnetz",
+        "description": "Wähle vorhandene Router-/Glasfaser-Sensoren aus (z. B. FRITZ!Box Tools). Alle Quellen sind optional; nur ausgewählte Sensoren werden angelegt. Bei Internet und Telefonie muss EIN den verbundenen/registrierten Zustand bedeuten. Kein Telekom-Kundenkonto-Login. Störungsmeldung und Verträge öffnen die offiziellen Telekom-Seiten.",
+        "data": {
+          "label": "Name",
+          "download_rate": "Downloadrate (ausgewählte Quelle)",
+          "upload_rate": "Uploadrate (ausgewählte Quelle)",
+          "download_total": "Heruntergeladene Datenmenge",
+          "upload_total": "Hochgeladene Datenmenge",
+          "optical_rx": "Optische Empfangsleistung",
+          "optical_tx": "Optische Sendeleistung",
+          "latency": "Latenz",
+          "connection": "Internetverbindung",
+          "telephony": "Telefonie-Registrierung"
         }
       }
     },
@@ -14,7 +37,8 @@
       "invalid_label": "Bitte einen Namen mit 1–100 Zeichen eingeben.",
       "access_required": "Die Quelle verlangt eine Anmeldung. Der direkte Telekom-Kundenkonto-Login ist noch nicht verfügbar.",
       "rate_limited": "Die Datenquelle begrenzt Abrufe. Bitte später erneut versuchen.",
-      "datapass_unavailable": "Datapass liefert kein auswertbares Datenvolumen. Home Assistant muss über die betreffende SIM verbunden sein. WLAN-SMS-Login wird noch nicht unterstützt."
+      "datapass_unavailable": "Datapass liefert kein auswertbares Datenvolumen. Home Assistant muss über die betreffende SIM verbunden sein. WLAN-SMS-Login wird noch nicht unterstützt.",
+      "invalid_source_entity": "Bitte eine existierende Quell-Entität außerhalb dieser Integration wählen."
     },
     "abort": {
       "already_configured": "Diese Datenquelle wurde bereits eingerichtet."
@@ -72,6 +96,49 @@
       },
       "last_refresh": {
         "name": "Letzte erfolgreiche Aktualisierung"
+      },
+      "download_rate": {
+        "name": "Downloadrate (ausgewählte Quelle)"
+      },
+      "upload_rate": {
+        "name": "Uploadrate (ausgewählte Quelle)"
+      },
+      "download_total": {
+        "name": "Heruntergeladene Datenmenge"
+      },
+      "upload_total": {
+        "name": "Hochgeladene Datenmenge"
+      },
+      "optical_rx": {
+        "name": "Optische Empfangsleistung"
+      },
+      "optical_tx": {
+        "name": "Optische Sendeleistung"
+      },
+      "latency": {
+        "name": "Latenz"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Internetverbindung"
+      },
+      "telephony": {
+        "name": "Telefonie-Registrierung"
+      }
+    },
+    "button": {
+      "report_fault": {
+        "name": "Störung melden (Telekom)"
+      },
+      "fault_status": {
+        "name": "Störungsstatus prüfen"
+      },
+      "open_contracts": {
+        "name": "Verträge öffnen (Telekom)"
+      },
+      "open_bills": {
+        "name": "Rechnungen öffnen (Telekom)"
       }
     }
   }

@@ -1,0 +1,31 @@
+# Add as a manual card in a Home Assistant dashboard.
+# These buttons open the official site directly (no automatic ticket).
+type: grid
+title: Telekom Festnetz – Service
+columns: 2
+square: false
+cards:
+  - type: button
+    name: Störung melden
+    icon: mdi:alert-circle-outline
+    tap_action:
+      action: url
+      url_path: https://www.telekom.de/hilfe/hilfe-bei-stoerungen
+  - type: button
+    name: Störungsstatus
+    icon: mdi:clipboard-text-search-outline
+    tap_action:
+      action: url
+      url_path: https://www.telekom.de/hilfe/hilfe-bei-stoerungen/uebersicht-status
+  - type: button
+    name: Verträge
+    icon: mdi:card-account-details-outline
+    tap_action:
+      action: url
+      url_path: https://www.telekom.de/mein-magenta-kundencenter/vertraege
+  - type: button
+    name: Rechnungen
+    icon: mdi:receipt-text-outline
+    tap_action:
+      action: url
+      url_path: https://www.telekom.de/mein-magenta-kundencenter/zahlungen

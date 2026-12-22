@@ -2,11 +2,34 @@
   "config": {
     "step": {
       "user": {
+        "title": "Choose connection type",
+        "description": "Fixed line uses existing local Home Assistant sensors. Mobile uses Datapass. No JSON bridge required.",
+        "data": {
+          "source": "Connection type"
+        }
+      },
+      "datapass": {
         "title": "Telekom Datapass direct",
         "description": "No JSON bridge required. Home Assistant must reach the internet via the corresponding Telekom SIM. Mobile data allowance only; account login, invoices and SMS Wi-Fi sign-in are not supported.",
         "data": {
           "label": "Name",
           "interval": "Update interval (minutes)"
+        }
+      },
+      "fixedline": {
+        "title": "Telekom fixed line",
+        "description": "Select existing router/fiber sensors (e.g. FRITZ!Box Tools). All sources are optional; only selected sensors are created. Internet and telephony ON must mean connected/registered. No Telekom account login. Fault report and contracts open official Telekom pages.",
+        "data": {
+          "label": "Name",
+          "download_rate": "Download rate (selected source)",
+          "upload_rate": "Upload rate (selected source)",
+          "download_total": "Downloaded data",
+          "upload_total": "Uploaded data",
+          "optical_rx": "Optical RX power",
+          "optical_tx": "Optical TX power",
+          "latency": "Latency",
+          "connection": "Internet connection",
+          "telephony": "Telephony registration"
         }
       }
     },
@@ -14,7 +37,8 @@
       "invalid_label": "Please enter a name of 1–100 characters.",
       "access_required": "Authentication is required. Direct Telekom account sign-in is not implemented yet.",
       "rate_limited": "The provider is rate limiting requests. Try again later.",
-      "datapass_unavailable": "Datapass returned no supported data allowance. Home Assistant must use the corresponding SIM; WLAN SMS login is not implemented."
+      "datapass_unavailable": "Datapass returned no supported data allowance. Home Assistant must use the corresponding SIM; WLAN SMS login is not implemented.",
+      "invalid_source_entity": "Select an existing source entity outside this integration."
     },
     "abort": {
       "already_configured": "This data source is already configured."
@@ -72,6 +96,49 @@
       },
       "last_refresh": {
         "name": "Last successful refresh"
+      },
+      "download_rate": {
+        "name": "Download rate (selected source)"
+      },
+      "upload_rate": {
+        "name": "Upload rate (selected source)"
+      },
+      "download_total": {
+        "name": "Downloaded data"
+      },
+      "upload_total": {
+        "name": "Uploaded data"
+      },
+      "optical_rx": {
+        "name": "Optical RX power"
+      },
+      "optical_tx": {
+        "name": "Optical TX power"
+      },
+      "latency": {
+        "name": "Latency"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Internet connection"
+      },
+      "telephony": {
+        "name": "Telephony registration"
+      }
+    },
+    "button": {
+      "report_fault": {
+        "name": "Open fault report"
+      },
+      "fault_status": {
+        "name": "Open fault status"
+      },
+      "open_contracts": {
+        "name": "Open contracts"
+      },
+      "open_bills": {
+        "name": "Open invoices"
       }
     }
   }
