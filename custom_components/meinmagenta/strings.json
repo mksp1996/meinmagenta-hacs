@@ -2,36 +2,16 @@
   "config": {
     "step": {
       "user": {
-        "title": "Choose a data source",
-        "description": "Datapass uses the current mobile connection. The account bridge requires your own schema-v1 JSON endpoint; it does not log in to Telekom.",
-        "data": {
-          "source": "Data source"
-        }
-      },
-      "datapass": {
-        "title": "Datapass mobile allowance",
-        "description": "Home Assistant must be able to access the SIM's usage page directly. No Telekom password is required.",
+        "title": "Telekom Datapass direct",
+        "description": "No JSON bridge required. Home Assistant must reach the internet via the corresponding Telekom SIM. Mobile data allowance only; account login, invoices and SMS Wi-Fi sign-in are not supported.",
         "data": {
           "label": "Name",
           "interval": "Update interval (minutes)"
         }
-      },
-      "bridge": {
-        "title": "Account JSON bridge",
-        "description": "Use your own trusted snapshot endpoint; optional bearer token requires HTTPS. Do not enter a Telekom password.",
-        "data": {
-          "label": "Name",
-          "interval": "Update interval (minutes)",
-          "endpoint": "JSON endpoint",
-          "token": "Optional bridge bearer token"
-        }
       }
     },
     "error": {
-      "cannot_connect": "Data source unavailable. Check access from the correct SIM or bridge endpoint.",
-      "invalid_data": "The endpoint did not return valid schema-v1 account data.",
       "invalid_label": "Please enter a name of 1–100 characters.",
-      "invalid_endpoint": "Enter a valid HTTP(S) URL without credentials, query or fragment; TLS required with token.",
       "access_required": "Authentication is required. Direct Telekom account sign-in is not implemented yet.",
       "rate_limited": "The provider is rate limiting requests. Try again later.",
       "datapass_unavailable": "Datapass returned no supported data allowance. Home Assistant must use the corresponding SIM; WLAN SMS login is not implemented."
